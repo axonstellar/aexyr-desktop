@@ -1,151 +1,462 @@
 <div align="center">
 
-# Æxyr Desktop
+<img src="assets/aexyr-avatar.webp" alt="AEXYR Desktop" width="200">
 
-**Cross-platform mission control for your AEXYR infrastructure**
+# ÆXYR Desktop
 
-*A native desktop application for managing one or many AEXYR instances from a unified control plane.*
+**The native desktop companion for AEXYR.**
 
-![Status](https://img.shields.io/badge/Status-Coming_Soon-yellow)
-![Platforms](https://img.shields.io/badge/Platforms-macOS_%7C_Windows_%7C_Linux-4A154B)
+*Run and manage AEXYR AI platform instances from a native application on Windows, Linux, and macOS — without installing or configuring Docker yourself.*
+
+![Version](https://img.shields.io/badge/Version-0.3.0-blue)
+![Platforms](https://img.shields.io/badge/Platforms-Windows_%7C_Linux_%7C_macOS-4A154B)
+![Architectures](https://img.shields.io/badge/Architectures-AMD64_%7C_ARM64-2496ED)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Framework](https://img.shields.io/badge/Framework-Tauri_v2-24C8D8?logo=tauri&logoColor=white)
+![Companion](https://img.shields.io/badge/AEXYR_Platform-v1.6.0-9edfca)
 
 ---
 
-**[AEXYR](https://github.com/axonstellar/AEXYR)** · **[AEXYR CLI](https://github.com/axonstellar/aexyr-cli)** · **[AxonStellar](https://axonstellar.com)**
+**[Download](https://github.com/axonstellar/aexyr-desktop/releases/latest)** · **[AEXYR Platform](https://github.com/axonstellar/AEXYR)** · **[Third-Party Notices](THIRD-PARTY-NOTICES.md)** · **[Changelog](CHANGELOG.md)**
 
 </div>
 
 ---
 
-## What is AEXYR Desktop?
+## Statement from AxonStellar
 
-AEXYR Desktop is a native desktop application for managing your [AEXYR](https://github.com/axonstellar/AEXYR) infrastructure. Built with Tauri, it delivers a lightweight, fast, and secure experience across macOS, Windows, and Linux — with binary sizes around 15 MB and minimal resource usage.
-
-The killer feature: **multi-instance management**. Connect to multiple AEXYR servers from a single window and manage your entire fleet from one place.
-
----
-
-## Planned Features
-
-### 🖥️ Native Desktop Experience
-A proper desktop application — not a browser tab. Native window management, system tray integration, keyboard shortcuts, and OS-level notifications. Lightweight footprint with minimal CPU and memory usage.
-
-### 🌐 Multi-Instance Management
-Connect to one or many AEXYR servers from a single application. A sidebar lists all connected instances with live status indicators. Switch between servers instantly — no juggling browser tabs or SSH sessions.
-
-### 🗺️ Network Topology
-Interactive visualization of your service constellation. Drag nodes, trace connections, inspect health, and view configuration — all rendered natively with smooth performance.
-
-### 🖧 Server Rack
-Your constellation command center. View all deployed services as live cards with health status, port assignments, and one-click lifecycle controls. Start, stop, and restart services directly from the desktop.
-
-### 📊 System Vitals
-Real-time CPU, memory, disk, and process monitoring with historical charts. Keep a vitals panel open while you work — no need to switch to a browser.
-
-### 💬 Agent Chat
-Converse with your AEXYR agent natively. Send tasks, watch execution in real time, and review results — all within the desktop application.
-
-### 🔒 SSL & Domain Management
-Provision certificates, assign domains, and monitor SSL status across all your instances from a unified interface.
-
-### 📁 File Browser
-Browse, edit, and manage files across your AEXYR user space. Syntax-highlighted editor for quick edits without leaving the app.
-
-### 🔐 Secure Connection
-Connects to your AEXYR instances over encrypted tunnels. Credentials stored in your operating system's native keychain — macOS Keychain, Windows Credential Manager, or Linux Secret Service.
+> Running a sovereign AI platform on your own hardware should not require you to become a container administrator.
+>
+> The AEXYR platform ships as a Linux-native application designed for operators who want complete control over where their code runs and where their data lives. That design is non-negotiable — but the installation experience does not have to carry that same weight.
+>
+> AEXYR Desktop exists to close the gap between "here is a Docker image" and "here is an AI platform I can actually use." Download the installer for your operating system. Launch it. Click a button. A private virtual machine provisions on your hardware, pulls the AEXYR platform image, and starts the agent. No Docker Desktop. No WSL configuration. No container runtime to install. No terminal commands to remember. Just the AEXYR interface you came to use.
+>
+> We built Desktop because the distance between a well-designed platform and a well-adopted platform is almost always installation friction. Removing that friction without compromising isolation, security, or sovereignty was a worthwhile engineering project.
+>
+> — **AxonStellar LLC**
 
 ---
 
-## Installation
+## Overview
 
-> **Coming soon.** The desktop application is currently in development.
+AEXYR Desktop is a native application for Windows, Linux, and macOS that manages AEXYR AI platform instances. It provides two capabilities:
 
-### macOS
-```bash
-# Download the .dmg from GitHub Releases
-# Double-click → drag to Applications
-```
+1. **My Computer** — a private local virtual machine on your hardware that runs the AEXYR platform. First launch downloads the AEXYR platform image, creates a 16 GiB persistent workspace, and starts the agent. No user-managed Docker required. The VM uses platform-native virtualization: Apple Virtualization.framework on macOS, Firecracker + KVM on Linux, and QEMU + Microsoft Hypervisor Platform on Windows.
 
-### Windows
-```bash
-# Download the .msi from GitHub Releases
-# Double-click → follow the installer
-```
+2. **Remote Instances** — connect to AEXYR instances running elsewhere: on your local network (private IPv4 over HTTP), on the public internet (HTTPS), or behind a Cloudflare Tunnel. Multiple remote instances can be managed side-by-side with the local VM. Each remote connection validates the target serves a genuine AEXYR login page before saving.
 
-### Linux
-```bash
-# Debian/Ubuntu
-sudo dpkg -i aexyr-desktop_1.0.0_amd64.deb
+Desktop is a thin shell — approximately 30 MB installed. The AEXYR platform itself is downloaded separately on first use (approximately 2.97 GB compressed, approximately 16 GiB uncompressed workspace).
 
-# Universal
-chmod +x AexyrDesktop_1.0.0_amd64.AppImage
-./AexyrDesktop_1.0.0_amd64.AppImage
-```
+**Desktop is free, MIT-licensed open source.** The AEXYR platform that Desktop manages is a separate commercial product. AEXYR includes a 10-day free trial; after that, continued use requires an AEXYR license. See [Licensing](#licensing).
 
 ---
 
-## The AEXYR Ecosystem
+## Screenshots
 
-AEXYR Desktop is part of the AEXYR product family — three interfaces to the same powerful infrastructure:
+<div align="center">
 
-| Product | Interface | Status |
+### Windows AMD64
+
+<img src="screenshots/windows-05-aexyr-workspace.png" alt="AEXYR Desktop on Windows" width="800">
+
+*Full AEXYR workspace loaded inside the native Windows Desktop shell.*
+
+### macOS Apple Silicon
+
+<img src="screenshots/macos-04-aexyr-login.png" alt="AEXYR Desktop on macOS" width="800">
+
+*AEXYR login screen inside the native macOS Desktop shell.*
+
+### Linux ARM64 (NVIDIA DGX Spark)
+
+<img src="screenshots/linux-arm64-05-aexyr-workspace.png" alt="AEXYR Desktop on Linux ARM64" width="800">
+
+*AEXYR workspace on Ubuntu ARM64 (NVIDIA DGX Spark) with music playing.*
+
+### Linux AMD64 (Pop!_OS)
+
+<img src="screenshots/linux-amd64-05-aexyr-workspace.png" alt="AEXYR Desktop on Linux AMD64" width="800">
+
+*AEXYR workspace on Pop!_OS 22.04 AMD64 with Cloudflare tunnel active.*
+
+</div>
+
+---
+
+## Features
+
+### Native application on every supported platform
+
+Built with Tauri v2 and Rust. No Electron. No bundled Chromium. The application uses the operating system native webview on each platform: WKWebView on macOS, WebKitGTK on Linux, and Microsoft Edge WebView2 on Windows. Installed footprint is approximately 30 MB.
+
+### Private local virtual machine — My Computer
+
+Provisions a private Linux virtual machine on your hardware and runs the AEXYR platform inside it. First launch downloads the AEXYR platform image (approximately 2.97 GB) from the public GitHub Container Registry anonymously, extracts it offline into a disposable rootfs, and starts the agent with a 16 GiB persistent workspace.
+
+Subsequent launches reuse the local workspace. No Docker Desktop installation. No WSL configuration. No user-managed container runtime.
+
+### Authenticated private communication
+
+The Desktop host process communicates with the local VM over a VirtIO console channel authenticated with a per-boot HMAC key. The VM is not published to the host network or to external networks.
+
+### Remote instance management
+
+Add AEXYR instances from your LAN or the public internet. Each remote address is validated with an anonymous HTTP request that checks the target serves an AEXYR login page before the profile is saved. Supports private IPv4 HTTP for LAN use and HTTPS for public endpoints.
+
+### Multi-instance workflow
+
+Manage a local VM and multiple remote AEXYR instances from the same application. Each instance has its own console, independent connection lifecycle, and reconnection behavior.
+
+<div align="center">
+<img src="screenshots/windows-06-multi-instance.png" alt="Multi-instance view" width="800">
+
+*Managing a local VM alongside multiple remote AEXYR instances.*
+</div>
+
+### Persistent workspace survives updates
+
+Project files, Neural Cortex knowledge, conversation history, memory, settings, and certificates are stored in a dedicated per-user workspace directory. Desktop updates and VM runtime replacement never touch the workspace. Uninstalling Desktop removes only the application binaries.
+
+### Open source, MIT licensed
+
+AEXYR Desktop is MIT-licensed. The source is public at [github.com/axonstellar/aexyr-desktop](https://github.com/axonstellar/aexyr-desktop). You may fork, modify, and redistribute under the terms of the MIT License. The AEXYR platform instances that Desktop manages are separate commercial products governed by their own license.
+
+---
+
+## Quick Start
+
+### Windows AMD64
+
+**System requirements**
+
+- Windows 11 x64 (also compatible with Windows 10 x64)
+- Intel or AMD x86-64 CPU with hardware virtualization enabled in UEFI/BIOS
+- Windows Hypervisor Platform feature enabled (`Turn Windows features on or off`)
+- 9 GiB RAM minimum for local VM (approximately 500 MiB for Desktop alone)
+- Approximately 25 GiB free disk space for first-run local VM
+- WebView2 Runtime (pre-installed on Windows 11)
+
+**Download**
+
+- [`AEXYR-Desktop-Setup-0.3.0-x64.exe`](https://github.com/axonstellar/aexyr-desktop/releases/latest/download/AEXYR-Desktop-Setup-0.3.0-x64.exe) — 74,751,562 bytes
+- SHA-256: `0d9c6d6a0c1418f829d6e07e5f1825c233c4243ba6fb6cdc9c218bbd2842ab1f`
+
+**Install**
+
+```powershell
+Get-FileHash .\AEXYR-Desktop-Setup-0.3.0-x64.exe -Algorithm SHA256
+```
+
+Run the installer and follow the NSIS wizard. Desktop installs per-user to `%LOCALAPPDATA%\Programs\AEXYR Desktop\` and registers in Programs and Features.
+
+> **SmartScreen note:** The installer is not yet commercially code-signed. SmartScreen may show "Windows protected your PC." Click **More info** then **Run anyway**.
+
+<div align="center">
+<img src="screenshots/windows-01-connect-to-aexyr.png" alt="Windows Connect to AEXYR" width="700">
+</div>
+
+---
+
+### Linux AMD64
+
+**Reference distribution:** Pop!_OS 22.04 LTS (Ubuntu 22.04 base). Compatible with other Ubuntu 22.04+ derivatives.
+
+**System requirements**
+
+- Linux 5.15+ kernel with KVM support (`/dev/kvm` accessible to your user)
+- Intel or AMD x86-64 CPU with hardware virtualization enabled in UEFI/BIOS
+- `libwebkit2gtk-4.1-0`, `libgtk-3-0`, `libayatana-appindicator3-1`
+- 9 GiB RAM minimum for local VM
+- Approximately 25 GiB free disk space for first-run local VM
+- X11 or XWayland session
+
+**Download**
+
+- [`aexyr-desktop_0.3.0_amd64.deb`](https://github.com/axonstellar/aexyr-desktop/releases/latest/download/aexyr-desktop_0.3.0_amd64.deb) — 32,887,396 bytes
+- SHA-256: `04a66f2e75e1b84ef7f3d66af47cb32d642d9a11537ac8b8c71e506014e319c5`
+
+**Install**
+
+```bash
+sha256sum aexyr-desktop_0.3.0_amd64.deb
+sudo dpkg -i aexyr-desktop_0.3.0_amd64.deb
+sudo apt-get install -f  # resolve any missing dependencies
+```
+
+Desktop installs to `/opt/axonstellar/aexyr-desktop/` with workspace at `~/.local/share/com.axonstellar.aexyr.desktop/`. Launch from your application menu or run `aexyr-desktop`.
+
+<div align="center">
+<img src="screenshots/linux-amd64-01-connect-to-aexyr.png" alt="Linux AMD64 Connect to AEXYR" width="700">
+</div>
+
+---
+
+### Linux ARM64
+
+**Reference hardware:** NVIDIA DGX Spark running Ubuntu 24.04 LTS ARM64 (Noble). Compatible with other Ubuntu 24.04+ ARM64 derivatives.
+
+**System requirements**
+
+- Linux 5.15+ kernel with KVM support (`/dev/kvm` accessible to your user)
+- ARM64/aarch64 CPU with hardware virtualization enabled
+- `libwebkit2gtk-4.1-0`, `libgtk-3-0`, `libayatana-appindicator3-1`
+- 9 GiB RAM minimum for local VM
+- Approximately 25 GiB free disk space for first-run local VM
+- X11 or XWayland session; set `WEBKIT_DISABLE_DMABUF_RENDERER=1` on systems with NVIDIA GPUs (set automatically by the launcher)
+
+**Download**
+
+- [`aexyr-desktop_0.3.0_arm64.deb`](https://github.com/axonstellar/aexyr-desktop/releases/latest/download/aexyr-desktop_0.3.0_arm64.deb) — 29,261,408 bytes
+- SHA-256: `e067b2523b0586232563320d4b7bd8ab40cd8d693b103b6d7f321e64c111f43f`
+
+**Install**
+
+```bash
+sha256sum aexyr-desktop_0.3.0_arm64.deb
+sudo dpkg -i aexyr-desktop_0.3.0_arm64.deb
+sudo apt-get install -f
+```
+
+Same install layout as Linux AMD64. Launch from your application menu or run `aexyr-desktop`.
+
+<div align="center">
+<img src="screenshots/linux-arm64-01-connect-to-aexyr.png" alt="Linux ARM64 Connect to AEXYR" width="700">
+</div>
+
+---
+
+### macOS Apple Silicon
+
+**Reference hardware:** MacBook Pro M5 Max, macOS 14+ (Sonoma or later). Requires Apple Silicon (M1, M2, M3, M4, M5 series).
+
+**System requirements**
+
+- macOS 14.0 (Sonoma) or later
+- Apple Silicon (ARM64) processor — Intel Macs are not supported
+- 9 GiB RAM minimum for local VM
+- Approximately 25 GiB free disk space for first-run local VM
+
+**Download**
+
+- [`AEXYR-Desktop-0.3.0-arm64.dmg`](https://github.com/axonstellar/aexyr-desktop/releases/latest/download/AEXYR-Desktop-0.3.0-arm64.dmg) — 32,734,612 bytes
+- SHA-256: `e5fd022cb368d444ed7ca95049f48ab84c17d11f865847ab5fb8a7f3217cc40c`
+
+**Install**
+
+```bash
+shasum -a 256 AEXYR-Desktop-0.3.0-arm64.dmg
+```
+
+Double-click the DMG, drag the ÆXYR Desktop app to your Applications folder, eject the DMG, launch from Launchpad or Finder.
+
+> **Gatekeeper note:** The DMG is ad-hoc signed only (not notarized). On first launch macOS may show "ÆXYR Desktop cannot be opened because the developer cannot be verified." Right-click the app, choose **Open**, then confirm. Notarization is planned for a future release.
+
+<div align="center">
+<img src="screenshots/macos-01-connect-to-aexyr.png" alt="macOS Connect to AEXYR" width="700">
+</div>
+
+---
+
+## My Computer — Local Virtual Machine
+
+"My Computer" is the local AEXYR instance that runs inside a private virtual machine on your hardware. Desktop manages its full lifecycle: provisioning, startup, shutdown, workspace persistence, and runtime replacement on update.
+
+### Platform virtualization matrix
+
+| Platform | Virtualization backend | Guest architecture | AEXYR image |
+|---|---|---|---|
+| Windows AMD64 | QEMU + Microsoft Hypervisor Platform (WHPX) | Linux x86-64 | `linux/amd64` |
+| Linux AMD64 | Firecracker + KVM | Linux x86-64 | `linux/amd64` |
+| Linux ARM64 | Firecracker + KVM | Linux ARM64 | `linux/arm64` |
+| macOS Apple Silicon | Apple Virtualization.framework | Linux ARM64 | `linux/arm64` |
+
+### First-run provisioning
+
+<div align="center">
+<img src="screenshots/windows-02-my-computer-offline.png" alt="My Computer offline" width="700">
+
+*Local VM listed as offline before first provisioning.*
+</div>
+
+On first launch, click **Start My Computer**. Desktop will:
+
+1. Verify platform virtualization is available and your user has permission to use it.
+2. Download the AEXYR platform image from the public GitHub Container Registry (anonymous, approximately 2.97 GB).
+3. Extract OCI layers into a disposable rootfs.
+4. Create a 16 GiB persistent workspace file for your projects and data.
+5. Boot the Linux guest with AEXYR starting automatically.
+6. Open the AEXYR login screen inside the Desktop window.
+
+<div align="center">
+<img src="screenshots/linux-amd64-03-starting.png" alt="My Computer starting" width="700">
+
+*My Computer starting — live provisioning progress.*
+</div>
+
+First-run provisioning typically takes 3–10 minutes depending on your network speed and hardware. Subsequent launches start in approximately 30–120 seconds because the image is already downloaded and the workspace is persistent.
+
+### Resource allocation
+
+Default: 4 vCPUs and 8 GiB RAM allocated to the local VM. These values can be adjusted in Desktop settings. The VM does not use more than its allocation; your host remains responsive.
+
+### Shutdown and restart
+
+Closing the Desktop window does not shut down the local VM — Desktop quit triggers a clean shutdown with configurable timeout. You can also manually stop the VM from the Instance Manager. On next launch, Desktop auto-starts the local VM with the existing workspace.
+
+---
+
+## Remote Instances
+
+Desktop can connect to any AEXYR instance you can reach over the network. Adding a remote instance validates the target serves a genuine AEXYR login page before saving.
+
+### Supported remote address types
+
+| Address type | Example | Validation |
 |---|---|---|
-| **[AEXYR](https://github.com/axonstellar/AEXYR)** | Web UI — full-featured browser dashboard | ✅ Available |
-| **[AEXYR CLI](https://github.com/axonstellar/aexyr-cli)** | Terminal — scriptable command-line interface | 🔜 Coming Soon |
-| **[AEXYR Desktop](https://github.com/axonstellar/aexyr-desktop)** | Desktop — native multi-instance mission control | 🔜 Coming Soon |
+| Private IPv4 (LAN) | `http://192.168.1.50:9594` | HTTP title check |
+| Public HTTPS | `https://aexyr.example.com` | HTTPS title check with full chain verification |
+| Cloudflare Tunnel | `https://aexyr.example.cloudflareaccess.com` | HTTPS title check |
+| localhost (same machine) | `http://127.0.0.1:9594` | HTTP title check |
 
-All three share the same APIs and connect to the same AEXYR server. Use whichever interface fits your workflow — or use all three.
+### Login-page validation
+
+Desktop sends an anonymous HTTP GET / request and verifies the response HTML title is exactly `Login - ÆXYR`. This prevents accidentally saving an unrelated URL as an AEXYR instance. Validation failure is clearly surfaced and the profile is not saved.
+
+### Multiple remote instances
+
+You can configure as many remote instances as you want. Each has:
+
+- Its own display name and URL
+- Independent login session
+- Independent connection lifecycle and reconnection behavior
+- Shared sidebar for easy switching alongside the local VM
+
+### Credentials
+
+Desktop does not store AEXYR login credentials. Each instance uses the AEXYR cookie-based session, managed by the embedded webview. You log in to each instance as you would in a browser.
 
 ---
 
-## Technology
+## Architecture
 
-| Component | Technology |
-|---|---|
-| **Framework** | [Tauri v2](https://v2.tauri.app/) |
-| **Backend** | Rust |
-| **Frontend** | HTML, CSS, JavaScript |
-| **Binary Size** | ~15 MB per platform |
-| **Memory Usage** | ~30-50 MB |
+### Native shell
 
-Built with Tauri instead of Electron — resulting in dramatically smaller binaries, lower resource usage, and native performance. Uses the system webview (WebKit on macOS, WebView2 on Windows, WebKitGTK on Linux) rather than bundling an entire Chromium instance.
+- **Framework:** Tauri v2 with `wry` webview binding
+- **Language:** Rust (host) + platform-native helpers (Swift on macOS, Go on all platforms)
+- **Rendering:** OS-native webview — WKWebView (macOS), WebKitGTK (Linux), WebView2 (Windows)
+- **Installed footprint:** approximately 30 MB
+
+### Virtualization layer
+
+Each platform uses the most native, lowest-overhead virtualization available:
+
+- **macOS Apple Silicon:** Apple Virtualization.framework via a bundled Swift helper. Direct hardware virtualization on Apple Silicon with no translation layer.
+- **Linux (AMD64 + ARM64):** Firecracker microVM + KVM. Minimal attack surface, boot in seconds, no emulated devices beyond what AEXYR needs.
+- **Windows AMD64:** QEMU + Microsoft Hypervisor Platform (WHPX). Hardware virtualization without requiring Hyper-V installation.
+
+### Guest Linux image
+
+The AEXYR platform ships as an OCI image published to `ghcr.io/axonstellar/aexyr`. Desktop downloads a pinned release (currently `v1.6.0`) on first use, extracts it into a disposable rootfs inside the guest, and boots it with a persistent workspace volume mounted. The image is retrieved anonymously; no GitHub authentication is required.
+
+### Host and guest communication
+
+Desktop talks to the guest over a private VirtIO console channel authenticated with a per-boot HMAC key. No ports are published to the host network. No external network traffic is required for Desktop-to-VM communication.
+
+### Guest to internet
+
+The guest reaches the internet through a provider-specific network relay on the host that resolves and forwards traffic to approved AI provider endpoints (OpenRouter, OpenAI, Anthropic, Groq, Mistral, and others) and infrastructure services (Let’s Encrypt ACME, Cloudflare APIs, Cloudflare Tunnels). The relay uses the host DNS resolver so no custom DNS configuration is needed in the guest.
 
 ---
 
-## Platform Support
+## Persistent Data
 
-| Platform | Architecture | Installer |
+Desktop separates application binaries from user workspace. Uninstalling Desktop never touches your workspace.
+
+| Platform | Application binaries | Workspace (persistent) |
 |---|---|---|
-| **macOS** | Apple Silicon (M1–M4) | `.dmg` |
-| **macOS** | Intel | `.dmg` |
-| **Windows** | x64 | `.msi` |
-| **Linux** | x64 | `.deb`, `.AppImage`, `.rpm` |
+| Windows | `%LOCALAPPDATA%\Programs\AEXYR Desktop\` | `%LOCALAPPDATA%\AxonStellar\AEXYR\` |
+| Linux (AMD64 + ARM64) | `/opt/axonstellar/aexyr-desktop/` | `~/.local/share/com.axonstellar.aexyr.desktop/` |
+| macOS | `/Applications/ÆXYR Desktop.app` | `~/Library/Application Support/com.axonstellar.aexyr.desktop/` |
 
-Builds are automated via GitHub Actions — each release produces installers for all supported platforms simultaneously.
-
----
-
-## Requirements
-
-- **An AEXYR instance** to connect to ([get started here](https://github.com/axonstellar/AEXYR))
-- macOS 11+, Windows 10+, or a modern Linux distribution
+The workspace directory contains the local VM disk image, remote instance profiles, cached AEXYR platform layers, and logs. On uninstall, only the application binaries directory is removed. To fully reset Desktop including all workspace data, delete the workspace directory manually.
 
 ---
 
-## License
+## Configuration
 
-AEXYR Desktop is open-source software released under the [MIT License](LICENSE).
+### AI providers
 
-The AEXYR platform itself is proprietary software by **AxonStellar LLC**. See the [AEXYR repository](https://github.com/axonstellar/AEXYR) for platform licensing details.
+AEXYR AI provider configuration is managed inside the AEXYR interface, not by Desktop. Log in to any instance and visit Settings to add API keys for OpenRouter, OpenAI, Anthropic, Groq, Mistral, Google, or other supported providers. API keys are stored inside the AEXYR instance workspace and never leave it.
+
+### Remote instance profiles
+
+Remote instance profiles (display name, URL) are stored in the Desktop workspace directory. They are not synchronized across installations. Each remote address is validated on save; stored profiles are not re-validated on every launch.
+
+### Local VM settings
+
+| Setting | Default | Range |
+|---|---|---|
+| vCPUs | 4 | 1–8 |
+| RAM | 8 GiB | 2–16 GiB |
+| Workspace size | 16 GiB | 8–64 GiB (first-launch choice) |
+| AEXYR image version | pinned release | manual override not currently exposed |
+
+Changes to vCPUs and RAM take effect on next VM start. Workspace size is set at provisioning and cannot be changed in place; grow by backing up projects, re-provisioning with a larger size, and restoring.
+
+---
+
+## Updates
+
+### Desktop updates
+
+Download the new installer from the [latest release](https://github.com/axonstellar/aexyr-desktop/releases/latest) and run it. The installer detects an existing installation and offers an update flow that preserves your workspace. Downgrade is prevented by default to protect workspace format compatibility.
+
+### AEXYR platform updates
+
+The AEXYR platform image inside the local VM is pinned to a release known to work with Desktop. Desktop updates may include a newer AEXYR image pin. Switching AEXYR image versions manually is not currently supported through the UI.
+
+### Workspace preservation
+
+Your workspace survives Desktop updates, VM restarts, VM runtime replacement, and operating system reboots. Workspace deletion only happens if you manually delete the workspace directory listed above.
+
+---
+
+## Licensing
+
+### ÆXYR Desktop
+
+ÆXYR Desktop is MIT-licensed open source. See [LICENSE](LICENSE) for the full license text.
+
+You may use, copy, modify, merge, publish, distribute, sublicense, and sell copies of Desktop under the terms of the MIT License. The ÆXYR and ÆXYR Desktop names, Æ ligature artwork, aexyr-avatar illustration, and AxonStellar name and marks are trademarks of AxonStellar LLC and are not granted by the MIT License.
+
+### AEXYR AI platform instances
+
+The AEXYR AI platform image that Desktop downloads and manages is a separate, commercial product published by AxonStellar LLC under its own proprietary license.
+
+Every AEXYR instance includes a **10-day free trial** with full, unrestricted access. No credit card required, no feature gates. After the trial, continued use of that instance requires a purchased AEXYR license. A one-time payment of $49.99 grants a permanent AEXYR license.
+
+The trial and license apply to the AEXYR instance, not to Desktop. Desktop remains free regardless of AEXYR license state.
+
+See [github.com/axonstellar/AEXYR](https://github.com/axonstellar/AEXYR) for the AEXYR platform license terms.
+
+### Third-party components
+
+Desktop incorporates open-source components and platform-native APIs. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for attribution and applicable licenses.
+
+---
+
+## Support
+
+- **Issues:** [GitHub Issues](https://github.com/axonstellar/aexyr-desktop/issues)
+- **Source:** [github.com/axonstellar/aexyr-desktop](https://github.com/axonstellar/aexyr-desktop)
+- **AEXYR platform:** [github.com/axonstellar/AEXYR](https://github.com/axonstellar/AEXYR)
+- **Email:** contact@axonstellar.com
 
 ---
 
 <div align="center">
 
-*Your infrastructure, your desktop, your control.* 🖥️
+*Synaptic grid synced. All nodes online. Traffic is flowing.* 🚀
 
-**Built by [AxonStellar](https://axonstellar.com)**
+**[Download ÆXYR Desktop →](https://github.com/axonstellar/aexyr-desktop/releases/latest)**
 
 </div>
