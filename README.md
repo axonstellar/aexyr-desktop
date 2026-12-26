@@ -62,9 +62,9 @@ Desktop is a thin shell — approximately 30 MB installed. The AEXYR platform it
 
 ### macOS Apple Silicon
 
-<img src="screenshots/macos-04-aexyr-login.png" alt="AEXYR Desktop on macOS" width="800">
+<img src="screenshots/macos-05-aexyr-workspace.png" alt="AEXYR Desktop on macOS" width="800">
 
-*AEXYR login screen inside the native macOS Desktop shell.*
+*AEXYR workspace on macOS Apple Silicon.*
 
 ### Linux ARM64 (NVIDIA DGX Spark)
 
