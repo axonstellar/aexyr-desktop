@@ -1,29 +1,23 @@
-MIT License
+ÆXYR Desktop
+Copyright © 2026 AxonStellar LLC. All rights reserved.
 
-Copyright (c) 2026 AxonStellar LLC
+XYR Desktop is proprietary software, distributed free of charge for any
+use (personal, commercial, educational, non-profit).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Use of this software is governed by the End User License Agreement (EULA)
+in EULA.md. By downloading, installing, or using ÆXYR Desktop, you agree
+to the terms of that EULA. If you do not agree, do not install or use the
+software.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Not open source: the source code for ÆXYR Desktop is not published.
+Contributions through source-code pull requests are not accepted. Bug
+reports and feature requests via the public issue tracker are welcome.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+This license applies to the ÆXYR Desktop native application only. The
+AEXYR AI platform image that Desktop manages (ghcr.io/axonstellar/aexyr)
+is a separate commercial product published by AxonStellar LLC under its
+own proprietary license. See https://github.com/axonstellar/AEXYR for
+AEXYR platform terms.
 
----
-
-Note: This MIT license applies to the ÆXYR Desktop native application only.
-The AEXYR AI platform image that Desktop manages (ghcr.io/axonstellar/aexyr)
-is a separate, commercial product published by AxonStellar LLC under its own
-proprietary license. See https://github.com/axonstellar/AEXYR for the AEXYR
-platform license terms.
+XYR™ and AxonStellar™ are trademarks of AxonStellar LLC.
+All other trademarks are the property of their respective owners.

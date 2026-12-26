@@ -11,7 +11,7 @@
 ![Version](https://img.shields.io/badge/Version-0.3.0-blue)
 ![Platforms](https://img.shields.io/badge/Platforms-Windows_%7C_Linux_%7C_macOS-4A154B)
 ![Architectures](https://img.shields.io/badge/Architectures-AMD64_%7C_ARM64-2496ED)
-![License](https://img.shields.io/badge/License-MIT-green)
+![License](https://img.shields.io/badge/License-Free_to_Use-blue)
 ![Companion](https://img.shields.io/badge/AEXYR_Platform-v1.6.0-9edfca)
 
 ---
@@ -46,7 +46,7 @@ AEXYR Desktop is a native application for Windows, Linux, and macOS that manages
 
 Desktop is a thin shell — approximately 30 MB installed. The AEXYR platform itself is downloaded separately on first use (approximately 2.97 GB compressed, approximately 16 GiB uncompressed workspace).
 
-**Desktop is free, MIT-licensed open source.** The AEXYR platform that Desktop manages is a separate commercial product. AEXYR includes a 10-day free trial; after that, continued use requires an AEXYR license. See [Licensing](#licensing).
+**Desktop is free to download and use. Proprietary software, source not published.** The AEXYR platform that Desktop manages is a separate commercial product. AEXYR includes a 10-day free trial; after that, continued use requires an AEXYR license. See [Licensing](#licensing).
 
 ---
 
@@ -116,9 +116,9 @@ Manage a local VM and multiple remote AEXYR instances from the same application.
 
 Project files, Neural Cortex knowledge, conversation history, memory, settings, and certificates are stored in a dedicated per-user workspace directory. Desktop updates and VM runtime replacement never touch the workspace. Uninstalling Desktop removes only the application binaries.
 
-### Open source, MIT licensed
+### Free to download and use
 
-AEXYR Desktop is MIT-licensed. The source is public at [github.com/axonstellar/aexyr-desktop](https://github.com/axonstellar/aexyr-desktop). You may fork, modify, and redistribute under the terms of the MIT License. The AEXYR platform instances that Desktop manages are separate commercial products governed by their own license.
+ÆXYR Desktop is free to download and use for any purpose — personal, commercial, educational, or non-profit. It is proprietary software published by AxonStellar LLC; the source code is not published, and contributions through source-code pull requests are not accepted. Bug reports and feature requests via the public issue tracker are welcome. See [EULA.md](EULA.md) for the full terms of use. The AEXYR platform instances that Desktop manages are separate commercial products governed by their own license.
 
 ---
 
@@ -424,9 +424,11 @@ Your workspace survives Desktop updates, VM restarts, VM runtime replacement, an
 
 ### ÆXYR Desktop
 
-ÆXYR Desktop is MIT-licensed open source. See [LICENSE](LICENSE) for the full license text.
+ÆXYR Desktop is proprietary software, published by AxonStellar LLC and distributed free of charge for any use. See [LICENSE](LICENSE) for the summary and [EULA.md](EULA.md) for the full End User License Agreement.
 
-You may use, copy, modify, merge, publish, distribute, sublicense, and sell copies of Desktop under the terms of the MIT License. The ÆXYR and ÆXYR Desktop names, Æ ligature artwork, aexyr-avatar illustration, and AxonStellar name and marks are trademarks of AxonStellar LLC and are not granted by the MIT License.
+You may download, install, and use ÆXYR Desktop under the terms of the EULA for personal, commercial, educational, and non-profit purposes. Unmodified redistribution (such as mirrors, package repositories, and enterprise internal distribution) is permitted. Modification, repackaging, and redistribution of modified copies require prior written permission.
+
+The ÆXYR and ÆXYR Desktop names, Æ ligature artwork, aexyr-avatar illustration, and AxonStellar name and marks are trademarks of AxonStellar LLC.
 
 ### AEXYR AI platform instances
 

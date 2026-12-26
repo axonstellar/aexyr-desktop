@@ -8,6 +8,46 @@ and uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [0.3.0.1] — 2026-12-26
+
+### Changed
+- **License correction.** The repository LICENSE has been changed from MIT to a
+  proprietary free-to-use license, documented in the new `EULA.md`. ÆXYR
+  Desktop is proprietary software distributed free of charge; the source code is
+  not published, and contributions through source-code pull requests are not
+  accepted. The prior MIT LICENSE was inaccurate because this repository has
+  never contained the ÆXYR Desktop source code.
+- **README.md** rewritten to accurately describe ÆXYR Desktop as
+  proprietary free-to-use software. References to "open source" and
+  "MIT-licensed" have been corrected.
+
+### Added
+- **`EULA.md`** — the full End User License Agreement governing download,
+  installation, and use of the ÆXYR Desktop binaries. Grants free use for
+  personal, commercial, educational, and non-profit purposes; permits unmodified
+  redistribution; preserves AxonStellar's right to release future versions under
+  different terms; no retroactive paywall on already-released free versions.
+
+### Unchanged
+- The ÆXYR Desktop v0.3.0 binary installers published in the v0.3.0 GitHub
+  Release remain free to use under the terms of the new EULA. No retroactive
+  fee, no feature loss, no activation change.
+- `THIRD-PARTY-NOTICES.md` is unchanged and continues to credit the open-source
+  third-party components incorporated in ÆXYR Desktop.
+- The AEXYR AI platform image at `ghcr.io/axonstellar/aexyr` continues under its
+  own separate commercial license with its 10-day free trial.
+
+### Rationale
+AxonStellar reviewed the licensing arrangement and determined that MIT, which
+grants recipients the right to "use, copy, modify, merge, publish, distribute,
+sublicense, and sell copies of the Software," cannot meaningfully apply to a
+repository that contains only documentation and brand assets — the Software
+itself is distributed only as compiled installers. This correction aligns the
+published license with what has in practice been a proprietary free-to-use
+distribution from the outset.
+
+---
+
 ## [0.3.0] — 2026-12-25
 
 ### Added
