@@ -144,6 +144,17 @@ Desktop keeps the workspace separate from application files. Back up important p
 
 ## Quick Start
 
+### Local VM resource requirements
+
+| Resource | Minimum (default) | Recommended |
+|---|---:|---:|
+| Virtual processors | **2 vCPUs** | **4 vCPUs** |
+| Memory (RAM) | **4 GiB** | **8 GiB** |
+
+You can allocate additional CPU and memory as desired through **Private VM Settings**, subject to your computer’s available resources. Save your changes and restart **My Computer** to apply them.
+
+> These figures are allocations for the private VM, not total installed system memory. Your operating system and other applications need additional resources. Remote-only connections do not require a local VM.
+
 Download the installer for your platform and compare its SHA-256 hash with [SHA256SUMS](https://github.com/axonstellar/aexyr-desktop/releases/download/v0.4.0/SHA256SUMS) before installing. The automatic GitHub source archives contain documentation, not the application.
 
 **Upgrading?** Stop My Computer, quit Desktop completely, and back up your workspace first. See [Desktop updates](#desktop-updates).
@@ -155,7 +166,7 @@ Download the installer for your platform and compare its SHA-256 hash with [SHA2
 - Windows 11 x64 (also compatible with Windows 10 x64)
 - Intel or AMD x86-64 CPU with hardware virtualization enabled in UEFI/BIOS
 - Windows Hypervisor Platform feature enabled (`Turn Windows features on or off`)
-- Enough available memory for the guest (4 GiB by default) plus the host OS and running applications
+- Local VM: [2 vCPUs and 4 GiB minimum · 4 vCPUs and 8 GiB recommended](#local-vm-resource-requirements)
 - Approximately 25 GiB free disk space for first-run local VM
 - WebView2 Runtime (pre-installed on Windows 11)
 
@@ -189,7 +200,7 @@ Run the installer and follow the NSIS wizard. Desktop installs per-user to `%LOC
 - Linux 5.15+ kernel with KVM support (`/dev/kvm` accessible to your user)
 - Intel or AMD x86-64 CPU with hardware virtualization enabled in UEFI/BIOS
 - `libwebkit2gtk-4.1-0`, `libgtk-3-0`, `libayatana-appindicator3-1`
-- Enough available memory for the guest (4 GiB by default) plus the host OS and running applications
+- Local VM: [2 vCPUs and 4 GiB minimum · 4 vCPUs and 8 GiB recommended](#local-vm-resource-requirements)
 - Approximately 25 GiB free disk space for first-run local VM
 - X11 or XWayland session
 
@@ -223,7 +234,7 @@ Desktop installs to `/opt/axonstellar/aexyr-desktop/` with workspace at `~/.loca
 - Linux 5.15+ kernel with KVM support (`/dev/kvm` accessible to your user)
 - ARM64/aarch64 CPU with hardware virtualization enabled
 - `libwebkit2gtk-4.1-0`, `libgtk-3-0`, `libayatana-appindicator3-1`
-- Enough available memory for the guest (4 GiB by default) plus the host OS and running applications
+- Local VM: [2 vCPUs and 4 GiB minimum · 4 vCPUs and 8 GiB recommended](#local-vm-resource-requirements)
 - Approximately 25 GiB free disk space for first-run local VM
 - X11 or XWayland session; set `WEBKIT_DISABLE_DMABUF_RENDERER=1` on systems with NVIDIA GPUs (set automatically by the launcher)
 
@@ -256,7 +267,7 @@ Same install layout as Linux AMD64. Launch from your application menu or run `ae
 
 - macOS 14.0 (Sonoma) or later
 - Apple Silicon (ARM64) processor — Intel Macs are not supported
-- Enough available memory for the guest (4 GiB by default) plus the host OS and running applications
+- Local VM: [2 vCPUs and 4 GiB minimum · 4 vCPUs and 8 GiB recommended](#local-vm-resource-requirements)
 - Approximately 25 GiB free disk space for first-run local VM
 
 **Download**
@@ -320,7 +331,7 @@ First-run provisioning typically takes 3–10 minutes depending on your network 
 
 ### Resource allocation
 
-New installations default to **2 vCPUs and 4 GiB RAM**. Existing saved allocations are retained. The available range depends on host resources.
+New installations use the [minimum allocation](#local-vm-resource-requirements) by default. Existing saved allocations are retained. You can increase CPU and memory in **Private VM Settings** to suit your workload and available host resources.
 
 ### Shutdown and restart
 
